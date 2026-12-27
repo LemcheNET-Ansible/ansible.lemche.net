@@ -1,0 +1,68 @@
+/* Lemche.NET Ansible: colours for sphinx_ansible_theme on ansible.lemche.net.
+   Source: branding-kit/integrations/sphinx-gh-pages/ in LemcheNET-Ansible/.github. Change it there first.
+   No @import: the site loads nothing from other hosts. The theme includes Roboto Slab and Lato. */
+:root {
+  --lna-royal-blue: #2546C7;
+  --lna-docs-teal: #5BBDBF;
+  --lna-amber-gold: #FFC13B;
+  --lna-dark-charcoal: #343131;
+  --lna-off-white: #FCFCFC;
+}
+
+/* Reading canvas */
+.wy-nav-content-wrap,
+.wy-nav-content {
+  background-color: var(--lna-off-white);
+  color: var(--lna-dark-charcoal);
+}
+
+code, pre, .rst-content tt.literal, .rst-content code.literal {
+  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Header and sidebar */
+.DocSite-globalNav,
+.DocSite-nav,
+.wy-nav-side,
+.wy-nav-top,
+.wy-side-nav-search {
+  background-color: var(--lna-dark-charcoal);
+}
+
+.wy-nav-top,
+.wy-side-nav-search {
+  border-bottom: 3px solid var(--lna-docs-teal);
+}
+
+.wy-side-nav-search input[type="text"] {
+  border-color: var(--lna-docs-teal);
+}
+
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+  color: var(--lna-docs-teal);
+}
+
+/* Links and admonitions */
+.wy-nav-content a,
+.wy-nav-content a:visited {
+  color: var(--lna-royal-blue);
+}
+
+.wy-nav-content a:hover {
+  color: var(--lna-dark-charcoal);
+}
+
+.wy-nav-content a.btn-neutral,
+.wy-nav-content a.btn-neutral:visited {
+  color: var(--lna-dark-charcoal) !important;
+}
+
+.rst-content .admonition.note {
+  border-left: 4px solid var(--lna-royal-blue);
+}
+
+.rst-content .admonition.warning,
+.rst-content .admonition.important {
+  border-left: 4px solid var(--lna-amber-gold);
+}
