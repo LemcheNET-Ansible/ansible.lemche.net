@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Usage: tools/check-site <folder>. Fails if a page of the site loads a file from another host, or
+links to a page or file of the site that does not exist. Links to other sites are not followed."""
+import pathlib
+import re
+import sys
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlsplit
+
+LOADS = {"script": "src", "img": "src", "iframe": "src", "source": "src", "link": "href"}
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.loads, self.links = [], []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "link" and attrs.get("rel") in ("canonical", "search", "next", "prev", "index"):
+            return
+        if tag in LOADS and attrs.get(LOADS[tag]):
+            self.loads.append(attrs[LOADS[tag]])
+        elif tag == "a" and attrs.get("href"):
+            self.links.append(attrs["href"])
+
+
+def main():
+    root = pathlib.Path(sys.argv[1]).resolve()
+    errors, pages = set(), sorted(root.rglob("*.html"))
+    if not pages:
+        sys.exit(f"No pages in {root}")
+    for path in pages:
+        page = Page()
+        page.feed(path.read_text(encoding="utf-8"))
+        where = path.relative_to(root)
+        for url in page.loads:
+            if urlsplit(url).netloc:
+                errors.add(f"{where}: loads {url}")
+        for url in page.loads + page.links:
+            part = urlsplit(url)
+            if part.scheme or part.netloc or not part.path:
+                continue
+            base = root if part.path.startswith("/") else path.parent
+            if not (base / unquote(part.path).lstrip("/")).exists():
+                errors.add(f"{where}: broken link {url}")
+    for path in root.rglob("*.css"):
+        for url in re.findall(r"(?:url\(|@import )[\"']?((?:https?:)?//[^\"')]+)", path.read_text(encoding="utf-8")):
+            errors.add(f"{path.relative_to(root)}: loads {url}")
+    print("\n".join(sorted(errors)) or f"{len(pages)} pages: nothing from other hosts, no broken links.")
+    return bool(errors)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

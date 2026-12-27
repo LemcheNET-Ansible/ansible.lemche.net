@@ -1,0 +1,2 @@
+# The collections on the site: one per line, as <namespace>.<name>:<version>, from Ansible Galaxy.
+# Add a line when a version is published there, and raise it with every release.

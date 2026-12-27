@@ -1,0 +1,10 @@
+:orphan:
+
+.. _list_of_collections:
+
+Collections
+===========
+
+No collection is published yet. Each one is listed here when its first version is on Ansible Galaxy, with every role, module and filter it holds.
+
+Until then, :ref:`what_there_is` says what is being prepared.

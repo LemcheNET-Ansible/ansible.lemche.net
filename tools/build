@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Usage: tools/build <work folder> [clone of a collection]...
+# Builds the site in <work folder>/site, with the collections in collections.txt from Ansible
+# Galaxy, or with the committed files of the clones instead. Use "make build" or "make preview".
+set -euo pipefail
+work=$1
+shift
+cd "$(dirname "$0")/.."
+rm -rf "$work/rst" "$work/collections" "$work/site"
+mkdir -p "$work/collections"
+cp -r docs "$work/rst"
+chmod -R go-w "$work/rst"  # antsibull-docs requires it
+export ANSIBLE_COLLECTIONS_PATH=$work/collections
+
+names=()
+if [ $# -gt 0 ]; then
+  for clone in "$@"; do
+    field() { git -C "$clone" show HEAD:galaxy.yml | sed -n "s/^$1: *//p"; }
+    name=$(field namespace).$(field name)
+    target=$work/collections/ansible_collections/${name/.//}
+    mkdir -p "$target"
+    git -C "$clone" archive HEAD | tar -x -C "$target"
+    names+=("$name")
+  done
+else
+  while read -r entry; do
+    ansible-galaxy collection install -p "$work/collections" "$entry"
+    names+=("${entry%%:*}")
+  done < <(grep -vE '^\s*(#|$)' collections.txt || true)
+fi
+
+if [ ${#names[@]} -gt 0 ]; then
+  antsibull-docs --config-file antsibull-docs.cfg collection --use-current --fail-on-error \
+    --dest-dir "$work/rst" "${names[@]}"
+else
+  mkdir -p "$work/rst/collections"
+  cp docs/none.rst.in "$work/rst/collections/index.rst"
+fi
+sphinx-build -q -b html -W --keep-going -c docs "$work/rst" "$work/site"
+rm -rf "$work/site/.doctrees" "$work/site/.buildinfo" "$work/site/_sources"
+# The theme has a fixed text for its logo, which is not the Ansible logo here.
+find "$work/site" -name '*.html' -exec sed -i 's/alt="Ansible Logo"/alt="Lemche.NET"/' {} +
+echo "Built $work/site with: ${names[*]:-no collections}"
