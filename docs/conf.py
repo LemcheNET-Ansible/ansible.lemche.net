@@ -17,6 +17,7 @@ pygments_style = "ansible"
 
 html_theme = "sphinx_ansible_theme"
 html_static_path = ["_static"]
+html_css_files = ["brand.css"]
 # Not html_logo and html_favicon: the theme gets their paths wrong on pages in subfolders.
 html_context = {"logo": "favicon.svg", "favicon": "favicon.svg"}
 html_show_sphinx = False

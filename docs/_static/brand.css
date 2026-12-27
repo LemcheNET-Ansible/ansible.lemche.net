@@ -1,0 +1,27 @@
+/* Colours of the organisation: https://github.com/LemcheNET-Ansible/.github/tree/main/brand */
+.DocSite-globalNav,
+.DocSite-nav {
+    background-color: #31302e;
+}
+.wy-nav-top,
+.wy-side-nav-search {
+    background-color: #2244c2;
+}
+.wy-side-nav-search input[type="text"] {
+    border-color: #2244c2;
+}
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+    color: #5ab5b8;
+}
+.wy-nav-content a,
+.wy-nav-content a:visited {
+    color: #2244c2;
+}
+.wy-nav-content a:hover {
+    color: #31302e;
+}
+.wy-nav-content a.btn-neutral,
+.wy-nav-content a.btn-neutral:visited {
+    color: #404040 !important;
+}

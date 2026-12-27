@@ -39,5 +39,5 @@ fi
 sphinx-build -q -b html -W --keep-going -c docs "$work/rst" "$work/site"
 rm -rf "$work/site/.doctrees" "$work/site/.buildinfo" "$work/site/_sources"
 # The theme has a fixed text for its logo, which is not the Ansible logo here.
-find "$work/site" -name '*.html' -exec sed -i 's/alt="Ansible Logo"/alt="Lemche.NET"/' {} +
+find "$work/site" -name '*.html' -exec sed -i 's/alt="Ansible Logo"/alt="Lemche.NET Ansible"/' {} +
 echo "Built $work/site with: ${names[*]:-no collections}"
