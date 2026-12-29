@@ -1,7 +1,7 @@
 How to use a collection
 =======================
 
-The examples use ``lemchenet.edgeos``. :ref:`The list <list_of_collections>` has every published collection.
+The examples use ``lemchenet.edgeos`` and ``lemchenet.system``. :ref:`The list <list_of_collections>` has every published collection.
 
 What you need
 -------------
@@ -13,7 +13,7 @@ What you need
 Install it
 ----------
 
-The collections are not on Ansible Galaxy yet, so they come from their release tags on GitHub. Put the collection in ``requirements.yml`` with the collections it needs, which its README lists. Each has a version, so that every run uses the same one:
+The collections are not on Ansible Galaxy yet, so they come from their release tags on GitHub. Put the collections you want in ``requirements.yml``, with the collections they need, which their README lists. ``lemchenet.system`` needs none; the last two here are for ``lemchenet.edgeos``. Each has a version, so that every run uses the same one:
 
 .. code-block:: yaml
 
@@ -21,6 +21,9 @@ The collections are not on Ansible Galaxy yet, so they come from their release t
      - name: https://github.com/LemcheNET-Ansible/lemchenet.edgeos.git
        type: git
        version: v3.1.0
+     - name: https://github.com/LemcheNET-Ansible/lemchenet.system.git
+       type: git
+       version: v0.3.1
      - name: https://github.com/ansible-collections/ansible.netcommon.git
        type: git
        version: v8.8.1
@@ -59,7 +62,7 @@ The page of the module lists its options. The same text is on your own machine:
 Use a role
 ----------
 
-No published collection has a role yet. This is how it will work with ``lemchenet.system``:
+Write the full name here too. The variables go with the role:
 
 .. code-block:: yaml
 
