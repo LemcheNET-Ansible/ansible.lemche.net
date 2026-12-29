@@ -1,4 +1,4 @@
 # The collections on the site: one per line, as <namespace>.<name>:<version>, from the
 # release tag v<version> of its repository in the LemcheNET-Ansible organisation on GitHub.
 # Add a line when the repository is public, and raise the version with every release.
-lemchenet.edgeos:3.0.0
+lemchenet.edgeos:3.1.0
