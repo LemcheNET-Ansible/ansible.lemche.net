@@ -7,7 +7,7 @@ Roles, modules and filters for Linux servers and the services on them, by `Valde
 
 .. note::
 
-   This is early work. No collection is published yet, so there is nothing to install from Ansible Galaxy.
+   This is early work. ``lemchenet.edgeos`` is the first published collection. It is installed from GitHub, because it is not on Ansible Galaxy yet: see :ref:`how_to_install`.
 
 .. toctree::
    :maxdepth: 1

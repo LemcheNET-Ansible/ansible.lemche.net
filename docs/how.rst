@@ -1,32 +1,65 @@
 How to use a collection
 =======================
 
-The examples use ``lemchenet.system``, which is not published yet. They work for every collection once it is on :ref:`the list <list_of_collections>`.
+The examples use ``lemchenet.edgeos``. :ref:`The list <list_of_collections>` has every published collection.
 
 What you need
 -------------
 
 ``ansible-core`` 2.20 or later on the machine you run Ansible from. The page of a collection names other requirements.
 
+.. _how_to_install:
+
 Install it
 ----------
 
-Put the collection and its version in ``requirements.yml``, so that every run uses the same one:
+The collections are not on Ansible Galaxy yet, so they come from their release tags on GitHub. Put the collection in ``requirements.yml`` with the collections it needs, which its README lists. Each has a version, so that every run uses the same one:
 
 .. code-block:: yaml
 
    collections:
-     - name: lemchenet.system
-       version: 0.1.0
+     - name: https://github.com/LemcheNET-Ansible/lemchenet.edgeos.git
+       type: git
+       version: v3.0.0
+     - name: https://github.com/ansible-collections/ansible.netcommon.git
+       type: git
+       version: v8.8.1
+     - name: https://github.com/ansible-collections/ansible.utils.git
+       type: git
+       version: v6.1.1
 
 .. code-block:: bash
 
    ansible-galaxy collection install -r requirements.yml
 
+Use a module
+------------
+
+Always write the full name, ``<namespace>.<collection>.<module>``:
+
+.. code-block:: yaml
+
+   - name: Read a router
+     hosts: edgerouter
+     connection: ansible.netcommon.network_cli
+     gather_facts: false
+     vars:
+       ansible_network_os: lemchenet.edgeos.edgeos
+     tasks:
+       - name: Show the version
+         lemchenet.edgeos.edgeos_command:
+           commands: [show version]
+
+The page of the module lists its options. The same text is on your own machine:
+
+.. code-block:: bash
+
+   ansible-doc lemchenet.edgeos.edgeos_command
+
 Use a role
 ----------
 
-Always write the full name, ``<namespace>.<collection>.<role>``:
+No published collection has a role yet. This is how it will work with ``lemchenet.system``:
 
 .. code-block:: yaml
 
