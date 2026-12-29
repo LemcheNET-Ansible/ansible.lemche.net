@@ -2,3 +2,4 @@
 # release tag v<version> of its repository in the LemcheNET-Ansible organisation on GitHub.
 # Add a line when the repository is public, and raise the version with every release.
 lemchenet.edgeos:3.1.0
+lemchenet.system:0.3.1
