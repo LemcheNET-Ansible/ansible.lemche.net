@@ -36,7 +36,7 @@ uv pip compile --universal --generate-hashes --python-version 3.13 requirements/
 
 ## Status
 
-Tested on 27 December 2026 with Python 3.14: the site without collections, and a preview with `lemchenet.system` and `lemchenet.edgeos`. The site is published with GitHub Pages. On 29 December 2026: the site with `lemchenet.edgeos` 3.0.0 from its release tag.
+Tested on 27 December 2026 with Python 3.14: the site without collections, and a preview with `lemchenet.system` and `lemchenet.edgeos`. The site is published with GitHub Pages. On 29 December 2026: the site with `lemchenet.edgeos` 3.0.0, and later 3.1.0, from the release tag.
 
 ## Licence
 

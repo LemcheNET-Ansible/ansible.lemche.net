@@ -20,7 +20,7 @@ The collections are not on Ansible Galaxy yet, so they come from their release t
    collections:
      - name: https://github.com/LemcheNET-Ansible/lemchenet.edgeos.git
        type: git
-       version: v3.0.0
+       version: v3.1.0
      - name: https://github.com/ansible-collections/ansible.netcommon.git
        type: git
        version: v8.8.1
