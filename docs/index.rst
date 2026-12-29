@@ -7,7 +7,7 @@ Roles, modules and filters for Linux servers and the services on them, by `Valde
 
 .. note::
 
-   This is early work. ``lemchenet.edgeos`` and ``lemchenet.system`` are published. They are installed from GitHub, because they are not on Ansible Galaxy yet: see :ref:`how_to_install`.
+   This is early work. ``lemchenet.edgeos``, ``lemchenet.system`` and ``lemchenet.identity`` are published. They are installed from GitHub, because they are not on Ansible Galaxy yet: see :ref:`how_to_install`.
 
 .. toctree::
    :maxdepth: 1

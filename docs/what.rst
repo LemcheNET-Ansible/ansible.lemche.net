@@ -12,8 +12,11 @@ Published
 :ref:`lemchenet.system <plugins_in_lemchenet.system>`
    Roles for basic Linux configuration: packages, users, time, logs, mail and firewall. Its `README <https://github.com/LemcheNET-Ansible/lemchenet.system>`_ lists the roles, and says which were tested on a real host.
 
+:ref:`lemchenet.identity <plugins_in_lemchenet.identity>`
+   Roles for an LDAP server that replicates and is backed up, and for a root certificate authority. Filters to read and write LDIF, the text format of LDAP directories. Its `README <https://github.com/LemcheNET-Ansible/lemchenet.identity>`_ says what was tested, and what was used on a real host.
+
 `ansible-filters-ldif <https://github.com/LemcheNET-Ansible/ansible-filters-ldif>`_
-   Filters to read and write LDIF, the text format of LDAP directories. It is older than the collections and not part of one yet. Its README explains how to install and use it.
+   The older version of the LDIF filters. ``lemchenet.identity`` replaces it.
 
 In preparation
 --------------
@@ -30,8 +33,6 @@ Nothing in this table can be installed yet. The order can change.
      - Name services, DHCP, proxies and load balancing
    * - ``lemchenet.monitoring``
      - Prometheus, Grafana, Loki and InfluxDB
-   * - ``lemchenet.identity``
-     - Directories and certificates
 
 How a version number works
 --------------------------

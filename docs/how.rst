@@ -13,7 +13,7 @@ What you need
 Install it
 ----------
 
-The collections are not on Ansible Galaxy yet, so they come from their release tags on GitHub. Put the collections you want in ``requirements.yml``, with the collections they need, which their README lists. ``lemchenet.system`` needs none; the last two here are for ``lemchenet.edgeos``. Each has a version, so that every run uses the same one:
+The collections are not on Ansible Galaxy yet, so they come from their release tags on GitHub. Put the collections you want in ``requirements.yml``, with the collections they need, which their README lists. ``lemchenet.system`` needs none. Here, ``ansible.netcommon`` and ``ansible.utils`` are for ``lemchenet.edgeos``, and ``community.crypto`` is for ``lemchenet.identity``. Each has a version, so that every run uses the same one:
 
 .. code-block:: yaml
 
@@ -24,12 +24,18 @@ The collections are not on Ansible Galaxy yet, so they come from their release t
      - name: https://github.com/LemcheNET-Ansible/lemchenet.system.git
        type: git
        version: v0.3.1
+     - name: https://github.com/LemcheNET-Ansible/lemchenet.identity.git
+       type: git
+       version: v0.2.0
      - name: https://github.com/ansible-collections/ansible.netcommon.git
        type: git
        version: v8.8.1
      - name: https://github.com/ansible-collections/ansible.utils.git
        type: git
        version: v6.1.1
+     - name: https://github.com/ansible-collections/community.crypto.git
+       type: git
+       version: 3.6.0
 
 .. code-block:: bash
 
