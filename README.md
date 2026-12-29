@@ -5,7 +5,7 @@ The website of [LemcheNET-Ansible](https://github.com/LemcheNET-Ansible): why th
 | Path | What |
 | :-- | :-- |
 | `docs/` | The pages written by hand, and the Sphinx settings |
-| `collections.txt` | The collections to document, with their versions. They come from Ansible Galaxy, so only a published one can be on the site |
+| `collections.txt` | The collections to document, with their versions. They come from their release tags on GitHub, so only one with a public repository can be on the site |
 | `tools/build` | Builds the site |
 | `tools/check-site` | Fails on a broken link inside the site, or on a file loaded from another host |
 | `requirements/` | The pinned Python packages |
@@ -22,7 +22,7 @@ Set `WORK=/some/folder` in the environment to put the output elsewhere than `.wo
 
 A preview can hold unpublished work. Never publish it: the workflow only builds what is in `collections.txt`.
 
-After a release on Galaxy, change the version in `collections.txt` in a pull request, and update `docs/what.rst`.
+After a release, change the version in `collections.txt` in a pull request, and update `docs/what.rst`.
 
 ## Publish
 
@@ -36,7 +36,7 @@ uv pip compile --universal --generate-hashes --python-version 3.13 requirements/
 
 ## Status
 
-Tested on 27 December 2026 with Python 3.14: the site without collections, and a preview with `lemchenet.system` and `lemchenet.edgeos`. The site is published with GitHub Pages. Not tested: installing a collection from Galaxy, because none is published.
+Tested on 27 December 2026 with Python 3.14: the site without collections, and a preview with `lemchenet.system` and `lemchenet.edgeos`. The site is published with GitHub Pages. On 29 December 2026: the site with `lemchenet.edgeos` 3.0.0 from its release tag.
 
 ## Licence
 

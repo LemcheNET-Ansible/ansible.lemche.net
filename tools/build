@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Usage: tools/build <work folder> [clone of a collection]...
-# Builds the site in <work folder>/site, with the collections in collections.txt from Ansible
-# Galaxy, or with the committed files of the clones instead. Use "make build" or "make preview".
+# Builds the site in <work folder>/site, with the collections in collections.txt from their
+# release tags on GitHub, or with the committed files of the clones instead. Use "make build" or "make preview".
 set -euo pipefail
 work=$1
 shift
@@ -24,8 +24,10 @@ if [ $# -gt 0 ]; then
   done
 else
   while read -r entry; do
-    ansible-galaxy collection install -p "$work/collections" "$entry"
-    names+=("${entry%%:*}")
+    name=${entry%%:*}
+    git -c advice.detachedHead=false clone -q --depth 1 --branch "v${entry#*:}" \
+      "https://github.com/LemcheNET-Ansible/$name.git" "$work/collections/ansible_collections/${name/.//}"
+    names+=("$name")
   done < <(grep -vE '^\s*(#|$)' collections.txt || true)
 fi
 
